@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import uuid
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -86,11 +88,30 @@ class TaskManager:
             raise TaskStorageError(f"Could not read task data: {exc}") from exc
 
     def _write_tasks(self, tasks: list[Task]) -> None:
+        temporary_path: str | None = None
         try:
             self.storage_path.parent.mkdir(parents=True, exist_ok=True)
-            self.storage_path.write_text(
-                json.dumps([asdict(task) for task in tasks], indent=2) + "\n",
+            with tempfile.NamedTemporaryFile(
+                mode="w",
                 encoding="utf-8",
-            )
+                dir=self.storage_path.parent,
+                prefix=f".{self.storage_path.name}.",
+                suffix=".tmp",
+                delete=False,
+            ) as task_file:
+                temporary_path = task_file.name
+                task_file.write(json.dumps([asdict(task) for task in tasks], indent=2) + "\n")
+                task_file.flush()
+                os.fsync(task_file.fileno())
+            os.replace(temporary_path, self.storage_path)
+            temporary_path = None
         except OSError as exc:
             raise TaskStorageError(f"Could not write task data: {exc}") from exc
+        finally:
+            if temporary_path is not None:
+                try:
+                    os.unlink(temporary_path)
+                except FileNotFoundError:
+                    pass
+                except OSError:
+                    pass

@@ -3,8 +3,9 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from workbench.task_manager import TaskManager, TaskNotFoundError
+from workbench.task_manager import TaskManager, TaskNotFoundError, TaskStorageError
 
 
 class TaskManagerTests(unittest.TestCase):
@@ -42,6 +43,16 @@ class TaskManagerTests(unittest.TestCase):
     def test_empty_description_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             self.manager.create_task("  ")
+
+    def test_failed_replace_preserves_existing_tasks_and_cleans_temporary_file(self) -> None:
+        original = self.manager.create_task("Keep this task")
+
+        with patch("workbench.task_manager.os.replace", side_effect=OSError("disk error")):
+            with self.assertRaises(TaskStorageError):
+                self.manager.create_task("This write must fail")
+
+        self.assertEqual(self.manager.list_tasks(), [original])
+        self.assertEqual(list(self.storage_path.parent.glob(".tasks.json.*.tmp")), [])
 
 
 if __name__ == "__main__":
