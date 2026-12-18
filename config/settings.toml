@@ -1,0 +1,5 @@
+[tasks]
+storage_path = "~/.local/state/dev-workbench/tasks.json"
+
+[process]
+default_timeout_seconds = 60
