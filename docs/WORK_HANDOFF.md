@@ -4,24 +4,27 @@ This file is a provider-neutral checkpoint for coding assistants continuing work
 
 ## Repositories
 
-- `/root/projects/dev-workbench`: Python control-plane project. The README directory-tree change was merged to `main` through PR #3. At last check, `main` and `dev` both pointed to `32e1d22` and the tree was clean. PR #3's `unit-tests` checks passed.
-- `/root/projects/hft-cpp`: native C++ experiments. PR #6 is open from `dev` to `main`, carrying commits through `6ed8a04`. The local `dev` tree was clean immediately after push; re-check current status and CI before acting.
+- `/root/projects/dev-workbench`: Python control-plane project. README tree PR #3 and handoff PR #4 are merged. Local `main` and `dev` were synchronized at `37ee30d` before this status refresh; PR #4's `unit-tests` checks passed.
+- `/root/projects/hft-cpp`: native C++ experiments. PR #6 has merged; local and remote `main`/`dev` were synchronized at `e9e9309`. The working tree was clean immediately after sync. Re-check status before acting.
 
 ## Active HFT C++ work
 
-Files in HFT PR #6:
+Files merged through HFT PR #6:
 
 - `.github/workflows/native-cxx.yml`: adds a Linux DPDK compile job.
 - `CMakeLists.txt`: includes project 8 and its optional DPDK target.
 - `README.md`: documents the project tree and feed-handler experiment.
 - `scripts/benchmark_suite.py`: adds the UDP feed-handler benchmark and reports unavailable kernel-bypass mode explicitly.
 - `projects/8-feed-handler/`: custom fixed-width feed protocol, sequence tracker, Ethernet/IPv4/UDP frame parser, RAII UDP receiver, CLI handler, tests, benchmark, and optional DPDK poll-mode receiver.
+- `docs/engineering-lessons.md` and `docs/benchmark-environments.md`: fixes, benchmark interpretation, and hosted x86 DPDK compile environment evidence.
 
 The protocol parser is allocation-free and validates its fixed 36-byte MDP1 message. The UDP frame parser supports Ethernet II, up to two VLAN tags, IPv4/UDP, and rejects fragmented IPv4. It does not validate IP/UDP checksums or support IPv6. The DPDK path has not been run against a NIC; do not bind or reconfigure a host NIC without explicit provisioning.
 
 ## Validation evidence and limits
 
-Last recorded local build: GCC 14.2.0 and Clang 21, AArch64 Android/Termux PRoot, Linux 6.17.0-PRoot-Distro, Release, DPDK disabled. Both full builds succeeded and both CTest suites reported 6/6 passing. The feed-handler test passed under GCC UBSan. ASan could not initialize its allocator in this PRoot environment. Re-run because the working tree may have changed since that validation.
+Last recorded local build: GCC 14.2.0 and Clang 21, AArch64 Android/Termux PRoot, Linux 6.17.0-PRoot-Distro, Release, DPDK disabled. Both full builds succeeded and both CTest suites reported 6/6 passing. The feed-handler test passed under GCC UBSan. ASan could not initialize its allocator in this PRoot environment.
+
+The optional DPDK target compiled in GitHub Actions run `50318767243` using Ubuntu 24.04.5, kernel `7.0.0-1020-azure`, GCC 13.3.0, CMake 3.31.6, and DPDK 23.11.7. The hosted VM reported x86-64, AMD EPYC 9V45, 4 logical CPUs, 2 cores/socket, 2 threads/core, and one NUMA node. CI ran the compile job successfully on the final PR revision. This was compile-only; no NIC runtime, DPDK performance, NUMA placement, or isolation was tested. Full details and commands are in `hft-cpp/docs/benchmark-environments.md`.
 
 The receive loop was changed from polling before every receive to trying `recvmsg(MSG_DONTWAIT)` first and polling only when empty. A later code review found that the receive deadline was recreated after a readiness race or interrupted receive; the deadline is now calculated once per call and reused across retries. GCC and Clang builds and tests pass with this correction.
 
@@ -39,12 +42,12 @@ The benchmark measures same-process loopback UDP send-to-post-decode latency and
 2. Run the full suite after any further edits. GCC 14.2 and Clang 21 builds and 6/6 CTest runs have passed for the current state; UBSan feed-handler test passed. AddressSanitizer is unavailable in this Android PRoot runtime.
 3. Repeat the same workload for the poll-first and direct-first receive paths under comparable conditions. Current direct-first runs vary substantially, and the poll-first baseline is only one old sample. Capture distributions and environment details. Use syscall tracing or profiling if available; keep explanations labeled as hypotheses until measured.
 4. Retain or revert the receive-loop complexity based on reproducible evidence and document the decision in the feed-handler technical notes.
-5. Check PR #6 CI, including the DPDK compile job. Treat compile validation separately from runtime validation, which requires suitable NIC, hugepages, permissions, and controlled CPU/NUMA placement.
-6. Merge PR #6 only after the required checks pass and no repository policy blocks it; then synchronize local `main` and `dev` and update this handoff with the resulting state.
+5. Continue with matched poll-first/direct-first benchmark trials and profiling before claiming a receive-path performance improvement. Current mobile samples do not isolate causality.
+6. Test DPDK runtime only on a deliberately provisioned host with a supported NIC, hugepages, permissions, and controlled CPU/NUMA placement.
 
 ## Secondary Java work
 
-Java repository work has only been assessed; no Java changes have been made. Existing candidates include `java-collections`, but inspect its current source, Maven configuration, and branch policy before choosing an experiment. Keep the work small and directly relevant to allocation, concurrency, or measured messaging trade-offs. C++ remains the primary systems implementation.
+Java work is explicitly deferred by the owner; do not implement or modify Java repositories unless asked again. No Java changes have been made. `java-collections` is a narrow character-counting application with a result cache, so it is not an obvious home for a low-latency systems experiment. Reassess the existing Java repositories before proposing any future bridge work. C++ remains the primary systems implementation.
 
 ## Resume checklist
 
@@ -52,3 +55,9 @@ Java repository work has only been assessed; no Java changes have been made. Exi
 - Read the affected source and existing project documentation before editing.
 - Preserve unrelated or uncommitted changes.
 - Report measured facts separately from hypotheses and record test/build failures or unavailable environments.
+
+## Current upstream state
+
+- HFT PR #6 merged to `main`; GCC, Clang, and DPDK compile CI checks passed. `dev` was fast-forwarded to the merge commit.
+- DevWorkbench PR #4 merged the handoff document; its Python test checks passed. Local `main` and `dev` were synchronized at `37ee30d` before this status refresh.
+- Java implementation is deferred at the owner's request. `java-collections` is a character counter and was not modified.
