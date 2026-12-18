@@ -38,6 +38,8 @@ The benchmark measures same-process loopback UDP send-to-post-decode latency and
 
 ## Next steps
 
+See [`docs/EVOLUTION_PLAN.md`](EVOLUTION_PLAN.md) in this repository and `hft-cpp/docs/EVOLUTION_PLAN.md` for the full phased refactoring and integration roadmaps. Immediate technical priorities:
+
 1. Recheck working trees, branch divergence, remotes, open PRs, and CI before making changes.
 2. GCC 14.2 and Clang 21 Release builds and 6/6 CTest runs passed; the feed-handler test passed under GCC UBSan. AddressSanitizer is unavailable in this Android PRoot runtime.
 3. Repeat matched poll-first/direct-first trials. Current direct-first runs vary substantially, while the poll-first baseline is only one old sample. Profile syscall and scheduling costs where tools are available; keep hypotheses separate from measured evidence.
