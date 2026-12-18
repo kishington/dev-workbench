@@ -1,6 +1,13 @@
 # DevWorkbench
 
-DevWorkbench is a small command-line utility for local development tasks.
+DevWorkbench is the Python control-plane utility for local development tasks,
+environment diagnostics, and cross-repository workflow orchestration alongside
+the native C++ systems workspace (`hft-cpp`).
+
+See [`docs/EVOLUTION_PLAN.md`](docs/EVOLUTION_PLAN.md) for the architectural
+boundary, the rationale behind recent commits, and the phased roadmap, and
+[`CONTINUE_HERE.md`](CONTINUE_HERE.md) / [`docs/WORK_HANDOFF.md`](docs/WORK_HANDOFF.md)
+for the current workspace checkpoint.
 
 ## Requirements
 
@@ -15,6 +22,7 @@ DevWorkbench is a small command-line utility for local development tasks.
 ├── src/workbench/     # CLI, task/process control, Git, orchestration, reports
 ├── tests/             # unit tests
 ├── config/            # local application settings
+├── docs/              # handoff checkpoint and evolution plan
 ├── .github/workflows/ # Python test CI
 ├── pyproject.toml     # package metadata and CLI entry point
 └── README.md
