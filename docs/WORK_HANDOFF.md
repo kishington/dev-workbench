@@ -4,16 +4,16 @@ This file is a provider-neutral checkpoint for coding assistants continuing work
 
 ## Repositories
 
-- `/root/projects/dev-workbench`: Python control-plane project. README tree PR #3 and handoff PR #4 are merged. Local `main` and `dev` were synchronized at `37ee30d` before this status refresh; PR #4's `unit-tests` checks passed.
+- `/root/projects/dev-workbench`: Python control-plane project. README tree PR #3 and handoff updates PRs #4-#6 are merged. Local `main` and `dev` were synchronized at `8420979`; the latest handoff PR's `unit-tests` checks passed.
 - `/root/projects/hft-cpp`: native C++ experiments. PR #6 has merged; local and remote `main`/`dev` were synchronized at `e9e9309`. The working tree was clean immediately after sync. Re-check status before acting.
 
-## Active HFT C++ work
+## Recent native C++ work
 
 Files merged through HFT PR #6:
 
 - `.github/workflows/native-cxx.yml`: adds a Linux DPDK compile job.
 - `CMakeLists.txt`: includes project 8 and its optional DPDK target.
-- `README.md`: documents the project tree and feed-handler experiment.
+- `README.md`: documents the project tree and feed-handler implementation.
 - `scripts/benchmark_suite.py`: adds the UDP feed-handler benchmark and reports unavailable kernel-bypass mode explicitly.
 - `projects/8-feed-handler/`: custom fixed-width feed protocol, sequence tracker, Ethernet/IPv4/UDP frame parser, RAII UDP receiver, CLI handler, tests, benchmark, and optional DPDK poll-mode receiver.
 - `docs/engineering-lessons.md` and `docs/benchmark-environments.md`: fixes, benchmark interpretation, and hosted x86 DPDK compile environment evidence.
@@ -38,12 +38,10 @@ The benchmark measures same-process loopback UDP send-to-post-decode latency and
 
 ## Next steps
 
-1. Review the current feed-handler implementation and diff, especially socket ownership, DPDK cleanup, and benchmark accounting.
-2. Run the full suite after any further edits. GCC 14.2 and Clang 21 builds and 6/6 CTest runs have passed for the current state; UBSan feed-handler test passed. AddressSanitizer is unavailable in this Android PRoot runtime.
-3. Repeat the same workload for the poll-first and direct-first receive paths under comparable conditions. Current direct-first runs vary substantially, and the poll-first baseline is only one old sample. Capture distributions and environment details. Use syscall tracing or profiling if available; keep explanations labeled as hypotheses until measured.
-4. Retain or revert the receive-loop complexity based on reproducible evidence and document the decision in the feed-handler technical notes.
-5. Continue with matched poll-first/direct-first benchmark trials and profiling before claiming a receive-path performance improvement. Current mobile samples do not isolate causality.
-6. Test DPDK runtime only on a deliberately provisioned host with a supported NIC, hugepages, permissions, and controlled CPU/NUMA placement.
+1. Recheck working trees, branch divergence, remotes, open PRs, and CI before making changes.
+2. GCC 14.2 and Clang 21 Release builds and 6/6 CTest runs passed; the feed-handler test passed under GCC UBSan. AddressSanitizer is unavailable in this Android PRoot runtime.
+3. Repeat matched poll-first/direct-first trials. Current direct-first runs vary substantially, while the poll-first baseline is only one old sample. Profile syscall and scheduling costs where tools are available; keep hypotheses separate from measured evidence.
+4. Test DPDK runtime only on a deliberately provisioned host with a supported NIC, hugepages, permissions, and controlled CPU/NUMA placement.
 
 ## Secondary Java work
 
@@ -59,5 +57,5 @@ Java HFT implementation is explicitly deferred; no Java changes have been made i
 ## Current upstream state
 
 - HFT PR #6 merged to `main`; GCC, Clang, and DPDK compile CI checks passed. `dev` was fast-forwarded to the merge commit.
-- DevWorkbench PR #4 merged the handoff document; its Python test checks passed. Local `main` and `dev` were synchronized at `37ee30d` before this status refresh.
+- DevWorkbench PR #6 merged the latest handoff update; its Python test checks passed. Local `main` and `dev` are synchronized at `8420979`.
 - Java HFT implementation is deferred; existing Java repositories were not modified in this phase. They may be completed within their current scope. Future Java HFT work belongs in a separate repository.
