@@ -47,7 +47,7 @@ The benchmark measures same-process loopback UDP send-to-post-decode latency and
 
 ## Secondary Java work
 
-Java work is explicitly deferred by the owner; do not implement or modify Java repositories unless asked again. No Java changes have been made. `java-collections` is a narrow character-counting application with a result cache, so it is not an obvious home for a low-latency systems experiment. Reassess the existing Java repositories before proposing any future bridge work. C++ remains the primary systems implementation.
+Java work is explicitly deferred by the owner; do not implement or modify Java repositories unless asked again. No Java changes have been made. Existing Java repositories must remain untouched. If Java HFT work is requested later, develop it in a separate repository with a clearly scoped systems purpose. C++ remains the primary systems implementation.
 
 ## Resume checklist
 
@@ -60,4 +60,4 @@ Java work is explicitly deferred by the owner; do not implement or modify Java r
 
 - HFT PR #6 merged to `main`; GCC, Clang, and DPDK compile CI checks passed. `dev` was fast-forwarded to the merge commit.
 - DevWorkbench PR #4 merged the handoff document; its Python test checks passed. Local `main` and `dev` were synchronized at `37ee30d` before this status refresh.
-- Java implementation is deferred at the owner's request. `java-collections` is a character counter and was not modified.
+- Java implementation is deferred at the owner's request. Existing Java repositories were not modified; future Java HFT work belongs in a separate repository.
