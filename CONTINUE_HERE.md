@@ -24,8 +24,9 @@ different container or checkout.
 
 - HFT C++ PR #6 is merged. Local and remote `main`/`dev` were synchronized at
   `e9e9309`; GCC, Clang, and DPDK compile CI passed.
-- DevWorkbench handoff PR #6 is merged. Local and remote `main`/`dev` were
-  synchronized at `8420979`; Python unit-test CI passed.
+- DevWorkbench handoff updates and this entry point are merged. Local and
+  remote `main`/`dev` were synchronized after the latest handoff PR; Python
+  unit-test CI passed. Recheck current branch pointers before editing.
 - Java implementation was skipped. Existing Java projects may be completed
   within their current purpose; any future Java low-latency/HFT work belongs in
   a separate repository.
