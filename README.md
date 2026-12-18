@@ -8,6 +8,16 @@ DevWorkbench is a small command-line utility for local development tasks.
 - Linux
 - Standard library only
 
+## Repository structure
+
+- `src/workbench/` contains the CLI and focused modules for tasks, processes,
+  orchestration, Git operations, and reporting.
+- `config/settings.toml` holds local application settings.
+- `tests/` contains the unit tests for the CLI and task management.
+- `.github/workflows/` runs the Python unit-test suite on pushes to `dev` and
+  pull requests targeting `main`.
+- `pyproject.toml` defines package metadata and the `workbench` command.
+
 ## Usage
 
 Run commands from the repository with:
