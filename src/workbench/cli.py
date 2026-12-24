@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .orchestrator import DEFAULT_CONFIG_PATH, environment_diagnostics, load_settings
-from .reporting import format_task, format_task_list
+from .orchestrator import DEFAULT_CONFIG_PATH, environment_diagnostics, load_settings, workspace_status
+from .reporting import format_task, format_task_list, format_workspace_status
 from .task_manager import TaskError, TaskManager
 
 
@@ -20,6 +20,14 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
 
     commands.add_parser("doctor", help="inspect development tools")
+    status_parser = commands.add_parser("status", help="inspect workspace repositories and tools")
+    status_parser.add_argument(
+        "--repo",
+        action="append",
+        type=Path,
+        dest="repos",
+        help="repository path to inspect (repeatable; defaults to configured workspace)",
+    )
     task_parser = commands.add_parser("task", help="manage local tasks")
     task_commands = task_parser.add_subparsers(dest="task_command", required=True)
     create_parser = task_commands.add_parser("create", help="create a task")
@@ -40,6 +48,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     try:
         settings = load_settings(args.config)
+        if args.command == "status":
+            print(format_workspace_status(workspace_status(settings, args.repos)))
+            return 0
         manager = TaskManager(settings.task_storage_path)
         if args.task_command == "create":
             task = manager.create_task(args.description)

@@ -35,6 +35,7 @@ Run commands from the repository with:
 ```sh
 python -m workbench --help
 python -m workbench doctor
+python -m workbench status
 python -m workbench task create "Review the build configuration"
 python -m workbench task list
 python -m workbench task show TASK_ID
