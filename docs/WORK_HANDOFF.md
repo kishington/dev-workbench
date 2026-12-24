@@ -4,8 +4,8 @@ This file is a provider-neutral checkpoint for coding assistants continuing work
 
 ## Repositories
 
-- `/root/projects/dev-workbench`: Python control-plane project. README tree PR #3 and handoff updates PRs #4-#7 are merged. Local `main` and `dev` were synchronized after PR #7; its `unit-tests` checks passed. Recheck current branch pointers before editing.
-- `/root/projects/hft-cpp`: native C++ experiments. PR #6 has merged; local and remote `main`/`dev` were synchronized at `e9e9309`. The working tree was clean immediately after sync. Re-check status before acting.
+- `/root/projects/dev-workbench`: Python control-plane project. PRs #9 and #10 are merged on `dev` (`9ad43b8`), aligning Python unit-test CI with pull requests targeting `dev` and `main`. Recheck current branch pointers before editing.
+- `/root/projects/hft-cpp`: native C++ experiments and `tick-to-trade` modules. PR #17 is merged on `dev` (`0cfa5e5`); `main` remains at `e9e9309`. Re-check status before acting.
 
 ## Recent native C++ work
 
@@ -58,6 +58,6 @@ Java HFT implementation is explicitly deferred; no Java changes have been made i
 
 ## Current upstream state
 
-- HFT PR #6 merged to `main`; GCC, Clang, and DPDK compile CI checks passed. `dev` was fast-forwarded to the merge commit.
-- DevWorkbench PR #7 merged the mobile resume shortcut and refreshed handoff; its Python test checks passed. Local `main` and `dev` were synchronized after the merge.
+- HFT C++ `dev` includes PR #17 (`0cfa5e5`, `tick-to-trade` scaffolding and market data simulator); `main` is at `e9e9309`.
+- DevWorkbench `dev` includes PR #10 (`9ad43b8`, PR CI triggers for `dev` and `main`); `main` is at `9696808`.
 - Java HFT implementation is deferred; existing Java repositories were not modified in this phase. They may be completed within their current scope. Future Java HFT work belongs in a separate repository.

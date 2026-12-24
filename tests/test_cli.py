@@ -10,6 +10,16 @@ class CliParserTests(unittest.TestCase):
         args = build_parser().parse_args(["doctor"])
         self.assertEqual(args.command, "doctor")
 
+    def test_status_arguments_defaults(self) -> None:
+        args = build_parser().parse_args(["status"])
+        self.assertEqual(args.command, "status")
+        self.assertIsNone(args.repos)
+
+    def test_status_arguments_with_repos(self) -> None:
+        args = build_parser().parse_args(["status", "--repo", "/tmp/a", "--repo", "/tmp/b"])
+        self.assertEqual(args.command, "status")
+        self.assertEqual([str(p) for p in args.repos], ["/tmp/a", "/tmp/b"])
+
     def test_task_create_arguments(self) -> None:
         args = build_parser().parse_args(["task", "create", "Build the package"])
         self.assertEqual(args.command, "task")
