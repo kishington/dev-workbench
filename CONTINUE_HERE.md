@@ -22,11 +22,11 @@ different container or checkout.
 
 ## Last recorded upstream state
 
-- HFT C++ PR #6 is merged. Local and remote `main`/`dev` were synchronized at
-  `e9e9309`; GCC, Clang, and DPDK compile CI passed.
-- DevWorkbench handoff updates and this entry point are merged. Local and
-  remote `main`/`dev` were synchronized after the latest handoff PR; Python
-  unit-test CI passed. Recheck current branch pointers before editing.
+- HFT C++ PR #17 is merged into `dev` (`0cfa5e5`), adding the `tick-to-trade`
+  scaffold and market-data simulator alongside projects 1–8. Local GCC 14.2.0
+  and Clang 21.1.8 Release builds and 8/8 CTest targets passed.
+- DevWorkbench PR #10 is merged into `dev` (`9ad43b8`), aligning Python unit-test
+  CI to run on pull requests targeting both `dev` and `main`.
 - Java implementation was skipped. Existing Java projects may be completed
   within their current purpose; any future Java low-latency/HFT work belongs in
   a separate repository.
